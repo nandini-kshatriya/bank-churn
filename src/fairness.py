@@ -1,4 +1,4 @@
-"""Step 6: compare the model's errors across gender and age groups."""
+"""Step 8: compare the model's errors across gender and age groups."""
 import joblib
 import pandas as pd
 from fairlearn.metrics import (

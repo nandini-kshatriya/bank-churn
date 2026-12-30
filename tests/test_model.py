@@ -3,11 +3,15 @@ import pandas as pd
 import pytest
 
 from config import SQL_DIR
-from evaluate import contact_results
+from calibration import calibration_error, calibration_table
+from evaluate import bootstrap_interval, contact_results
 from explain import explain
 from explore import run_query
 from fairness import age_band, group_metrics
-from train import best_f1_threshold, build_pipeline, candidate_models, split_data
+from profit import break_even_risk, campaign_profit
+from train import (
+    best_f1_threshold, build_pipeline, candidate_models, choose_model, split_data,
+)
 
 
 @pytest.mark.parametrize("path", sorted(SQL_DIR.glob("*.sql")), ids=lambda p: p.stem)
@@ -52,3 +56,27 @@ def test_fairness_groups():
                           pd.Series(["A", "A", "B", "B"]))
     assert table.loc["A", "recall"] == 0.5
     assert table.loc["B", "recall"] == 1.0
+
+
+def test_tuned_model_must_clearly_win():
+    scores = pd.Series({"XGBoost": 0.700, "XGBoost (tuned)": 0.702})
+    assert choose_model(scores) == "XGBoost"
+    scores["XGBoost (tuned)"] = 0.710
+    assert choose_model(scores) == "XGBoost (tuned)"
+
+
+def test_profit():
+    assert break_even_risk(cost=20, save_rate=0.2, value=500) == pytest.approx(0.2)
+    # Two contacts cost 40. One is a churner, worth 0.2 x 500 = 100.
+    assert campaign_profit([1, 0, 1], [True, True, False], 20, 0.2, 500) == 60
+
+
+def test_calibration_error():
+    actual = np.array([0, 1] * 50)
+    scores = np.repeat([0.25, 0.75], 50)
+    assert calibration_error(calibration_table(actual, scores, 2)) == pytest.approx(0.25)
+
+
+def test_interval_contains_the_estimate():
+    low, high = bootstrap_interval(lambda y, s: y.mean(), [0, 1] * 100, [0] * 200)
+    assert low < 0.5 < high

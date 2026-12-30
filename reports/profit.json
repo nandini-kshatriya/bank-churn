@@ -1,0 +1,14 @@
+{
+  "contact_cost": 20,
+  "save_rate": 0.2,
+  "customer_value": 500,
+  "break_even_risk": 0.2,
+  "customers_contacted": 640,
+  "churners_contacted": 310,
+  "model_profit": 18200,
+  "model_profit_95_interval": [
+    15600,
+    21061
+  ],
+  "contact_everyone_profit": 700
+}

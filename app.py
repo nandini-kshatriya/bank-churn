@@ -8,10 +8,13 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-from config import CLEAN_FILE, MODEL_FILE, TARGET
+from config import (
+    CLEAN_FILE, CONTACT_COST, CUSTOMER_VALUE, MODEL_FILE, SAVE_RATE, TARGET,
+)
 from evaluate import contact_results
 from explain import explain
 from fairness import age_band
+from profit import break_even_risk, campaign_profit
 from train import split_data
 
 LABELS = {
@@ -91,6 +94,21 @@ with planner:
     a.metric("Churners reached", result["churners_reached"])
     b.metric("Share of all churners", f"{result['churners_reached_pct']}%")
     c.metric("Contacts who were churners", f"{result['hit_rate_pct']}%")
+    st.subheader("Is it worth it?")
+    st.caption("These are example figures. Replace them with real costs.")
+    a, b, c = st.columns(3)
+    cost = a.number_input("Cost per contact (€)", 1, 500, CONTACT_COST)
+    save_rate = b.slider("Contacted churners who stay (%)", 1, 100,
+                         round(SAVE_RATE * 100)) / 100
+    value = c.number_input("Value of keeping a customer (€)", 10, 10000,
+                           CUSTOMER_VALUE, 10)
+    chosen = scores.rank(ascending=False, method="first") <= number
+    limit = break_even_risk(cost, save_rate, value)
+    a, b, c = st.columns(3)
+    a.metric("Expected profit", f"€{campaign_profit(y_test, chosen, cost, save_rate, value):,.0f}")
+    b.metric("Suggested number to contact", f"{(scores >= limit).sum():,}")
+    c.metric("Break-even risk", f"{limit:.0%}")
+    st.subheader("Contact list")
     at_random = number * y_test.mean()
     st.write(f"Choosing {number} customers at random would reach about {at_random:.0f}.")
     ranked = X_test.assign(Score=scores.round(3)).sort_values("Score", ascending=False)

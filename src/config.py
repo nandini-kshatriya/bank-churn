@@ -22,4 +22,12 @@ MODEL_FEATURES = [f for f in FEATURES if f != "Gender"]
 
 SEED = 42
 TEST_SIZE = 0.2
+# Only use the tuned model if it beats the simpler one by at least this much.
+MIN_TUNING_GAIN = 0.005
 CONTACT_SHARES = [0.05, 0.10, 0.20, 0.30]
+
+# Campaign assumptions. The dataset has no cost data, so these are examples to
+# replace with real figures, not findings.
+CONTACT_COST = 20      # euros to contact one customer
+SAVE_RATE = 0.20       # share of contacted churners who decide to stay
+CUSTOMER_VALUE = 500   # euros gained by keeping one customer

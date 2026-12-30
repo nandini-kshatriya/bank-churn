@@ -12,19 +12,19 @@ with those most at risk.
 2. **Middle-aged and inactive customers left most often.** Almost half of
    customers aged 45-59 left. Inactive customers also left more often than
    active ones.
-3. **Two products was the most stable group.** Only 7.6% of customers with two
-   products left, compared with 27.7% of those with one.
+3. **Contacting everyone wastes money.** With example costs, a targeted campaign
+   would earn about €18,200, against €700 for contacting all 2,000 customers.
+   These costs are assumptions, not real bank figures.
 
 ## What we recommend
 
 **Run a trial with the riskiest 10% of customers.** Contact half of them, chosen
 at random, and compare how many leave in each half. This would show whether
-contact really keeps customers before the bank spends more.
+contact really keeps customers, and replace our assumed save rate with a real one.
 
 ## What to keep in mind
 
-- These are patterns, not proven causes. Selling someone a second product may not
-  make them stay.
+- These are patterns, not proven causes.
 - The model works less well for younger customers. It found only 3 of the 20
   customers under 30 who left in the test.
 - The model uses age, so legal and compliance teams should review it before any

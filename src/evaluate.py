@@ -12,7 +12,9 @@ from sklearn.metrics import (
     precision_score, recall_score, roc_auc_score,
 )
 
-from config import CLEAN_FILE, CONTACT_SHARES, FIGURES_DIR, MODEL_FILE, REPORTS_DIR
+from config import (
+    CLEAN_FILE, CONTACT_SHARES, FIGURES_DIR, MODEL_FILE, REPORTS_DIR, SEED,
+)
 from train import split_data
 
 
@@ -32,6 +34,17 @@ def contact_results(y_true, scores, share):
     }
 
 
+def bootstrap_interval(metric, y_true, scores, rounds=1000):
+    """95% interval for a metric, found by resampling the test customers."""
+    y_true, scores = np.asarray(y_true), np.asarray(scores)
+    rng = np.random.default_rng(SEED)
+    results = []
+    for _ in range(rounds):
+        rows = rng.integers(0, len(y_true), len(y_true))
+        results.append(metric(y_true[rows], scores[rows]))
+    return [round(float(v), 3) for v in np.percentile(results, [2.5, 97.5])]
+
+
 def main():
     saved = joblib.load(MODEL_FILE)
     _, X_test, _, y_test = split_data(pd.read_csv(CLEAN_FILE))
@@ -47,6 +60,11 @@ def main():
         "roc_auc": round(roc_auc_score(y_test, scores), 3),
         "precision": round(precision_score(y_test, predicted), 3),
         "recall": round(recall_score(y_test, predicted), 3),
+        "pr_auc_95_interval": bootstrap_interval(
+            average_precision_score, y_test, scores),
+        "top_10pct_reach_95_interval": bootstrap_interval(
+            lambda y, s: contact_results(y, s, 0.10)["churners_reached_pct"],
+            y_test, scores),
     }
     print(json.dumps(metrics, indent=2))
     (REPORTS_DIR / "test_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")

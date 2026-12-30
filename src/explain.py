@@ -1,4 +1,4 @@
-"""Step 5: use SHAP to show what drives the model's predictions."""
+"""Step 7: use SHAP to show what drives the model's predictions."""
 import joblib
 import matplotlib
 matplotlib.use("Agg")

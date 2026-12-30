@@ -1,0 +1,4 @@
+method,brier_score,calibration_error
+No correction (used),0.1021,0.0034
+Sigmoid,0.1023,0.006
+Isotonic,0.1023,0.0049

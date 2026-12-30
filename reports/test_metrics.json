@@ -6,5 +6,13 @@
   "pr_auc": 0.709,
   "roc_auc": 0.862,
   "precision": 0.638,
-  "recall": 0.624
+  "recall": 0.624,
+  "pr_auc_95_interval": [
+    0.668,
+    0.75
+  ],
+  "top_10pct_reach_95_interval": [
+    38.1,
+    44.402
+  ]
 }
