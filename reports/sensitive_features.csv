@@ -1,0 +1,4 @@
+features,pr_auc,pr_auc_std,roc_auc
+With gender,0.7009,0.0239,0.8654
+Without gender (used),0.7004,0.0203,0.8628
+Without gender and age,0.5697,0.0194,0.805

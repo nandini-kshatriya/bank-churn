@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+# The dataset licence is unknown, so the data is not published
+data/*.csv
+# Recreated by running run_all.py
+models/*.joblib

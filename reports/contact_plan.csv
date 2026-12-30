@@ -1,0 +1,5 @@
+share_contacted,customers_contacted,churners_reached,churners_reached_pct,hit_rate_pct,best_possible_pct
+0.05,100,94,23.1,94.0,24.6
+0.1,200,167,41.0,83.5,49.1
+0.2,400,254,62.4,63.5,98.3
+0.3,600,305,74.9,50.8,100.0

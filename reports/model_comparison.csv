@@ -1,0 +1,4 @@
+model,pr_auc,pr_auc_std,roc_auc
+Baseline,0.2037,0.0,0.5
+Logistic regression,0.4601,0.0285,0.7545
+XGBoost,0.7004,0.0203,0.8628

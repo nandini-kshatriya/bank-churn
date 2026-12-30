@@ -1,0 +1,12 @@
+feature,mean_abs_shap
+Age,0.8567
+NumOfProducts,0.8149
+IsActiveMember,0.4099
+Balance,0.2405
+Geography_Germany,0.2007
+EstimatedSalary,0.1361
+CreditScore,0.1346
+Geography_France,0.0756
+Tenure,0.0553
+HasCrCard,0.0294
+Geography_Spain,0.0226
